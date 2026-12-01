@@ -1,0 +1,84 @@
+[
+ {
+  "name": "田部井",
+  "aliases": [
+   "田部井氏",
+   "田部井さん",
+   "物理教師"
+  ],
+  "role": "探偵役",
+  "first_line": 21
+ },
+ {
+  "name": "私",
+  "aliases": [
+   "鳩野",
+   "鳩野君"
+  ],
+  "role": "証人",
+  "first_line": 8
+ },
+ {
+  "name": "浅見三四郎",
+  "aliases": [
+   "三四郎",
+   "浅見さん",
+   "浅見先生"
+  ],
+  "role": "容疑者",
+  "first_line": 8
+ },
+ {
+  "name": "及川",
+  "aliases": [],
+  "role": "被害者",
+  "first_line": 14
+ },
+ {
+  "name": "比露子",
+  "aliases": [
+   "妻",
+   "三四郎の妻"
+  ],
+  "role": "被害者",
+  "first_line": 14
+ },
+ {
+  "name": "春夫",
+  "aliases": [
+   "子供",
+   "一粒種"
+  ],
+  "role": "被害者",
+  "first_line": 14
+ },
+ {
+  "name": "美木",
+  "aliases": [
+   "Ａ組の美木"
+  ],
+  "role": "証人",
+  "first_line": 17
+ },
+ {
+  "name": "若い警官",
+  "aliases": [],
+  "role": "その他",
+  "first_line": 46
+ },
+ {
+  "name": "肥った上官",
+  "aliases": [
+   "上役らしい警官",
+   "肥っちょの係員"
+  ],
+  "role": "その他",
+  "first_line": 50
+ },
+ {
+  "name": "近所の人達",
+  "aliases": [],
+  "role": "その他",
+  "first_line": 47
+ }
+]

@@ -1,0 +1,77 @@
+{
+ "reveal_chapter": null,
+ "reveal_line": 61,
+ "culprit": "浅見三四郎",
+ "method": "予定より一日早く七時半の汽車で帰った三四郎が、サンタ・クロースを装って雪の止む八時頃に裏の窓から入り、及川と妻の密会を見て灰掻棒で二人を殺し、春夫を連れて表から出て隣の空家で無理心中した",
+ "crime": {
+  "where": "浅見三四郎の家の居間",
+  "start": "D1 20:00",
+  "end": "D1 21:00",
+  "line": 88
+ },
+ "suspects": [
+  "浅見三四郎"
+ ],
+ "clues": [
+  {
+   "desc": "雪は八時に止み、その後は降らず風もなかった",
+   "used_line": 88,
+   "presented_line": 15
+  },
+  {
+   "desc": "スキーの跡が原の真ン中で薄れて消える",
+   "used_line": 88,
+   "presented_line": 42
+  },
+  {
+   "desc": "窓の外の跡は一人分だけで往復になっていない",
+   "used_line": 78,
+   "presented_line": 33
+  },
+  {
+   "desc": "片杖の跡（片手に荷物）",
+   "used_line": 90,
+   "presented_line": 34
+  },
+  {
+   "desc": "玩具箱が濡れて踏みつぶされ、新しい玩具と菓子が散乱",
+   "used_line": 63,
+   "presented_line": 27
+  },
+  {
+   "desc": "菓子の銀紙・蝋紙が捨てられていない（食べかけでない）",
+   "used_line": 63,
+   "presented_line": null
+  },
+  {
+   "desc": "表通りに大人と子供のスキーの跡が並ぶ",
+   "used_line": 100,
+   "presented_line": null
+  },
+  {
+   "desc": "隣の真中の家は空家",
+   "used_line": 104,
+   "presented_line": 21
+  },
+  {
+   "desc": "三四郎は子煩悩で、春夫のためにクリスマス・ツリーを買っていた（サンタ役をする人物）",
+   "used_line": 107,
+   "presented_line": 22
+  },
+  {
+   "desc": "七時半頃にＨ市へ着く汽車がある",
+   "used_line": 107,
+   "presented_line": null
+  },
+  {
+   "desc": "農学校が雪崩で一日早く休みになった（遺書での説明）",
+   "used_line": 114,
+   "presented_line": null
+  },
+  {
+   "desc": "及川と比露子の関係（動機）",
+   "used_line": 116,
+   "presented_line": null
+  }
+ ]
+}

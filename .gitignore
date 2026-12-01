@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# 取得した本文（青空文庫から各自で取得する。リポジトリには入れない）
+examples/*/text.txt
+text.txt
+*.html
+*.htm
+
+# 下書き
+article/

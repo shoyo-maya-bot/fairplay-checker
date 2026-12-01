@@ -1,0 +1,74 @@
+{
+ "reveal_chapter": "三",
+ "reveal_line": 98,
+ "culprit": "澄子",
+ "method": "折檻が痴話喧嘩になり澄子が房枝を手拭で絞殺、死体を押入に隠したのち剃刀で自殺。青いネオンの光で臙脂の井桁模様が消え、澄子の着物が房枝の無地の着物に見えた",
+ "crime": {
+  "where": "煙草屋の表二階",
+  "start": "D1 22:00",
+  "end": "D1 23:00",
+  "line": 71
+ },
+ "suspects": [
+  "君子",
+  "達次郎",
+  "澄子"
+ ],
+ "clues": [
+  {
+   "desc": "青蘭の看板は青いネオン",
+   "used_line": 133,
+   "presented_line": 9
+  },
+  {
+   "desc": "澄子の着物は黒地に臙脂の井桁模様、房枝は黒っぽい無地に見える着物",
+   "used_line": 125,
+   "presented_line": 13
+  },
+  {
+   "desc": "部屋の電燈が消えてから窓の女が見えた（照らしていたのは外の光だけ）",
+   "used_line": 127,
+   "presented_line": 23
+  },
+  {
+   "desc": "房枝は澄子より先に死んでいた（死後一時間以上）",
+   "used_line": 108,
+   "presented_line": 49
+  },
+  {
+   "desc": "証人は窓の女の顔を確かには見ておらず、一致したのは着物だけ",
+   "used_line": 108,
+   "presented_line": 78
+  },
+  {
+   "desc": "家は密室同様で、中にいたのは澄子と君子だけ",
+   "used_line": 98,
+   "presented_line": 76
+  },
+  {
+   "desc": "君子は容疑から外れている（着替える時間が三分しかない）",
+   "used_line": 101,
+   "presented_line": 79
+  },
+  {
+   "desc": "十一時に君子が二階へ上がる（死体を押入に隠した理由）。そのとき表の部屋から話声がしなかった",
+   "used_line": 108,
+   "presented_line": 58
+  },
+  {
+   "desc": "澄子の断末魔の「房枝」",
+   "used_line": 108,
+   "presented_line": 33
+  },
+  {
+   "desc": "達次郎と澄子の仲（痴話喧嘩の動機）",
+   "used_line": 108,
+   "presented_line": 19
+  },
+  {
+   "desc": "赤い光・青い光で赤い色が消える／黒く見える原理（写真の現像の経験）",
+   "used_line": 123,
+   "presented_line": null
+  }
+ ]
+}

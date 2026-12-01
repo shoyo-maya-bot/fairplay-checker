@@ -1,0 +1,112 @@
+[
+ {
+  "name": "西村",
+  "aliases": [
+   "西村支配人",
+   "支配人",
+   "西村青年",
+   "西村君",
+   "バー・テン"
+  ],
+  "role": "探偵役",
+  "first_line": 84
+ },
+ {
+  "name": "恒川房枝",
+  "aliases": [
+   "房枝",
+   "女主人",
+   "お母さん",
+   "母"
+  ],
+  "role": "被害者",
+  "first_line": 10
+ },
+ {
+  "name": "澄子",
+  "aliases": [
+   "澄ちゃん",
+   "女店員"
+  ],
+  "role": "被害者",
+  "first_line": 10
+ },
+ {
+  "name": "君子",
+  "aliases": [
+   "娘",
+   "君ちゃん"
+  ],
+  "role": "容疑者",
+  "first_line": 10
+ },
+ {
+  "name": "達次郎",
+  "aliases": [
+   "若い男",
+   "情人",
+   "小父さん"
+  ],
+  "role": "容疑者",
+  "first_line": 10
+ },
+ {
+  "name": "青蘭の女給達",
+  "aliases": [
+   "女給達",
+   "青蘭の女達"
+  ],
+  "role": "証人",
+  "first_line": 11
+ },
+ {
+  "name": "三人組の客",
+  "aliases": [
+   "三人組",
+   "例の三人組"
+  ],
+  "role": "証人",
+  "first_line": 20
+ },
+ {
+  "name": "焼鳥屋",
+  "aliases": [],
+  "role": "証人",
+  "first_line": 38
+ },
+ {
+  "name": "鮹八の主人",
+  "aliases": [],
+  "role": "証人",
+  "first_line": 73
+ },
+ {
+  "name": "警官",
+  "aliases": [
+   "上役らしい警官",
+   "先程の警官"
+  ],
+  "role": "その他",
+  "first_line": 31
+ },
+ {
+  "name": "警察医",
+  "aliases": [],
+  "role": "その他",
+  "first_line": 48
+ },
+ {
+  "name": "係官",
+  "aliases": [
+   "判検事"
+  ],
+  "role": "その他",
+  "first_line": 56
+ },
+ {
+  "name": "警部",
+  "aliases": [],
+  "role": "その他",
+  "first_line": 85
+ }
+]

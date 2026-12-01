@@ -1,0 +1,115 @@
+{
+ "reveal_chapter": "三",
+ "reveal_line": 98,
+ "culprit": "澄子",
+ "method": "房枝との痴話喧嘩の末に手拭で房枝を絞殺し押入に隠したのち、表二階で剃刀で自分の咽喉を切って自殺。青蘭の青いネオンの光で臙脂の井桁模様が黒く見え、黒地と重なって房枝の黒い無地の着物に見えた",
+ "crime": {
+  "where": "煙草屋表二階",
+  "start": "D1 22:00",
+  "end": "D1 23:00",
+  "line": 71
+ },
+ "suspects": [
+  "恒川房枝",
+  "達次郎",
+  "君子",
+  "澄子"
+ ],
+ "clues": [
+  {
+   "desc": "房枝は澄子より少なくとも一時間前に死んでいた",
+   "used_line": 98,
+   "presented_line": 49
+  },
+  {
+   "desc": "家は密室同様で、中にいたのは澄子と君子だけ",
+   "used_line": 98,
+   "presented_line": 76
+  },
+  {
+   "desc": "君子は三分で着替えられず同様の着物もないので除外済み",
+   "used_line": 101,
+   "presented_line": 79
+  },
+  {
+   "desc": "目撃されたのは死体ではなくもがき廻る姿だけ",
+   "used_line": 108,
+   "presented_line": 23
+  },
+  {
+   "desc": "女は血まみれの剃刀を手にしており、剃刀は窓近くに落ちていた",
+   "used_line": 108,
+   "presented_line": 24
+  },
+  {
+   "desc": "澄子の咽喉の刃物の創（自分で笛を掻き切った）",
+   "used_line": 108,
+   "presented_line": 35
+  },
+  {
+   "desc": "割れた窓の桟に澄子の椿油の匂いが残っていた",
+   "used_line": 108,
+   "presented_line": null
+  },
+  {
+   "desc": "房枝は椿油を使わない",
+   "used_line": 108,
+   "presented_line": null
+  },
+  {
+   "desc": "その晩、房枝が澄子を表二階で責めていた（折檻・痴話喧嘩）",
+   "used_line": 108,
+   "presented_line": 13
+  },
+  {
+   "desc": "房枝の死体が押入に隠されていた",
+   "used_line": 108,
+   "presented_line": 38
+  },
+  {
+   "desc": "十一時になると君子が店をしまって二階へ上がって来る",
+   "used_line": 108,
+   "presented_line": 17
+  },
+  {
+   "desc": "澄子が断末魔に房枝の名を呼んだ",
+   "used_line": 108,
+   "presented_line": 33
+  },
+  {
+   "desc": "事件時の様子と家の構え（窓が三間足らずで青蘭二階と向き合う）",
+   "used_line": 110,
+   "presented_line": 11
+  },
+  {
+   "desc": "人影が電気にぶつかって部屋が暗くなった",
+   "used_line": 117,
+   "presented_line": 23
+  },
+  {
+   "desc": "赤は青い光の下で黒く見える（赤インキと色ガラス、現像の赤い電気の例）",
+   "used_line": 123,
+   "presented_line": null
+  },
+  {
+   "desc": "澄子の着物は黒地に臙脂の井桁模様",
+   "used_line": 125,
+   "presented_line": 13
+  },
+  {
+   "desc": "房枝は黒っぽい無地に見える地味な着物を着ていた",
+   "used_line": 109,
+   "presented_line": 13
+  },
+  {
+   "desc": "青い電燈は始めからついていた",
+   "used_line": 129,
+   "presented_line": 9
+  },
+  {
+   "desc": "青蘭の窓の上に「カフェ・青蘭」の青いネオン・サイン",
+   "used_line": 133,
+   "presented_line": 9
+  }
+ ]
+}
