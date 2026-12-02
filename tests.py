@@ -115,6 +115,27 @@ EXTRA = [  # (名前, 上書きするファイル, 出力に含まれるべき�
         "solution.json": dict(GOOD["solution.json"], culprit="乙"),
         "facts.jsonl": [firm("書斎", "D1 21:00", "D1 22:00", line=12)]},
      "地の文でアリバイが確定していない容疑者が 1 人いる：甲", None),
+    # 別エージェントのレビュー（2026-12-02）で見つかった点
+    ("犯人に地の文のアリバイがあれば、そう書く（「犯人だけ」と書かない）", {
+        "characters.json": [{"name": "甲", "role": "容疑者"}, {"name": "乙", "role": "容疑者"}],
+        "solution.json": dict(GOOD["solution.json"], culprit="乙"),
+        "facts.jsonl": [firm("駅", "D1 21:00", "D1 22:00", who="甲", line=11), firm("駅", "D1 21:00", "D1 22:00", who="乙", line=12)]},
+     "犯人（乙）は、地の文で犯行時間帯を通して別の場所にいる", "犯人（乙）だけ"),
+    ("全員にアリバイがあれば「いない」と書く", {
+        "characters.json": [{"name": "甲", "role": "容疑者"}, {"name": "乙", "role": "容疑者"}],
+        "solution.json": dict(GOOD["solution.json"], culprit="乙"),
+        "facts.jsonl": [firm("駅", "D1 21:00", "D1 22:00", who="甲", line=11), firm("駅", "D1 21:00", "D1 22:00", who="乙", line=12)]},
+     "地の文でアリバイが確定していない容疑者はいない", None),
+    ("読めない終了時刻を「〜以降」に化けさせない", {"facts.jsonl": [
+        firm("駅", "D1 21:00", "D1 24:00", line=11), firm("港", "D1 23:00", "D1 23:00", line=12)]},
+     "時刻が読めない記述 1 件", None),
+    ("別の場所と現場の両方の記述があれば、アリバイ確定に数えない", {"facts.jsonl": [
+        firm("駅", "D1 21:00", "D1 22:00", line=11), firm("書斎", "D1 21:30", "D1 21:30", line=12)]},
+     "別の場所にいる記述（11行）と現場にいる記述（12行）の両方がある", "通して別の場所にいる"),
+    ("reveal_line が数字の文字列でも後出しを判定する", {
+        "solution.json": dict(GOOD["solution.json"], reveal_line="100",
+                              clues=[{"what": "手紙", "presented_line": 150}])},
+     "提示が解決編の開始（100行）より後", None),
 ]
 
 
