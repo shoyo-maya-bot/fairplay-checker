@@ -20,7 +20,7 @@ def load_json(name, default):
     if not os.path.exists(path):
         return default
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:
             v = json.load(f)
     except (OSError, ValueError) as e:
         raise SystemExit("%s が読めません: %s" % (name, e))
@@ -32,22 +32,26 @@ def load_facts():
     if not os.path.exists(path):
         raise SystemExit("facts.jsonl がありません: %s" % path)
     facts, skipped = [], 0
-    with open(path, encoding="utf-8") as f:
-        for i, line in enumerate(f, 1):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                v = json.loads(line)
-            except ValueError as e:
-                raise SystemExit("facts.jsonl の %d 行目が読めません: %s" % (i, e))
-            if not isinstance(v, dict):
-                skipped += 1
-                continue
-            for k in ("who", "where"):              # 型が違う値は「書かれていない」として扱う
-                if v.get(k) is not None and not isinstance(v[k], str):
-                    v[k] = None
-            facts.append(v)
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            lines = f.read().splitlines()
+    except (OSError, ValueError) as e:
+        raise SystemExit("facts.jsonl が読めません（UTF-8 で保存してください）: %s" % e)
+    for i, line in enumerate(lines, 1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            v = json.loads(line)
+        except ValueError as e:
+            raise SystemExit("facts.jsonl の %d 行目が読めません: %s" % (i, e))
+        if not isinstance(v, dict):
+            skipped += 1
+            continue
+        for k in ("who", "where"):              # 型が違う値は「書かれていない」として扱う
+            if v.get(k) is not None and not isinstance(v[k], str):
+                v[k] = None
+        facts.append(v)
     return facts, skipped
 
 
@@ -80,9 +84,12 @@ def interval(fact):
     after  ＝開始だけ（「退勤後」など、その時刻より後）
     before ＝終了だけ（「〜まで」）
     時刻が読めない、終了が開始より前、などは None。"""
-    a, b = to_minutes(fact.get("start")), to_minutes(fact.get("end"))
+    s, e = fact.get("start"), fact.get("end")
+    a, b = to_minutes(s), to_minutes(e)
     if a is None and b is None:
         return None
+    if (a is None and s not in (None, "")) or (b is None and e not in (None, "")):
+        return None   # 書かれているのに読めない時刻を「書かれていない」扱いにしない
     if a is None:
         return (b[0], b[1], b[1], "before")
     if b is None:
@@ -278,6 +285,8 @@ def lines_of(fs):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")   # Windows の既定の文字コードで落ちないようにする
     facts, skipped = load_facts()
     chars = [c for c in load_json("characters.json", []) if isinstance(c, dict)]
     travel = [t for t in load_json("travel.json", []) if isinstance(t, dict)]
@@ -308,6 +317,10 @@ def main():
     clues = [c for c in (sol.get("clues") or []) if isinstance(c, dict)] if isinstance(sol.get("clues"), list) else []
     c_warn = []
     reveal = sol.get("reveal_line")
+    if isinstance(reveal, str) and reveal.strip().isdigit():
+        reveal = int(reveal.strip())
+    if isinstance(reveal, bool) or not isinstance(reveal, int):
+        reveal = None
     for c in clues:
         p = c.get("presented_line")
         if isinstance(p, str) and p.strip().isdigit():
@@ -379,6 +392,8 @@ def main():
             lambda f: "証言（%s）：%s" % (f.get("speaker") or "不明", fmt(f)), lambda f: "地の文：%s" % fmt(f),
             "意図した嘘（手がかり）の場合もあるので、解決編で回収されているかを確かめる。")
     p("\n## C. 解決編の手がかりの事前提示：警告 %d 件／手がかり %d 件\n" % (len(c_warn), len(clues)))
+    if reveal is None and clues:
+        p("solution.json の reveal_line が無い（または数字でない）ため、「提示が解決編より後」の判定はしていない。\n")
     for why, c in c_warn:
         p("- %s：%s（解決編 %s行）" % (why, c.get("desc"), c.get("used_line")))
     p("\n## D. 犯行時間帯の居場所（別解の余地）\n")
@@ -390,6 +405,11 @@ def main():
         p("犯行：%s／%s〜%s（%s行）\n" % (crime.get("where"), crime.get("start"), crime.get("end"), crime.get("line")))
         open_ = []
         for s, got in d_rows:
+            if got["full"] and (got["scene"] or got["near"]):
+                open_.append(s)
+                p("- %s：地の文に、別の場所にいる記述（%s行）と現場にいる記述（%s行）の両方がある。A の警告を確かめる" % (
+                    s, lines_of(got["full"]), lines_of(got["scene"] or got["near"])))
+                continue
             if got["full"]:
                 p("- %s：地の文で、犯行時間帯を通して別の場所にいる（%s行）" % (s, lines_of(got["full"])))
                 continue
@@ -408,13 +428,19 @@ def main():
                 p("- %s：犯行時間帯の居場所を示す記述が見つからない" % s)
         others = [s for s in open_ if s != culprit]
         p("")
+        if not d_rows:
+            p("容疑者が1人も指定されていない（solution.json の suspects か、characters.json の role）。")
         if culprit and culprit not in suspects:
             p("犯人（%s）は容疑者の一覧に入っていない。" % culprit)
+        elif culprit and culprit not in open_:
+            p("犯人（%s）は、地の文で犯行時間帯を通して別の場所にいる。そのアリバイを崩す根拠が解決編にあるかを確かめる。" % culprit)
         if others:
             p("犯人（%s）以外にも、地の文でアリバイが確定していない容疑者が %d 人いる：%s。" % (cname, len(others), "、".join(others)))
             p("この人たちを解決編の推理が別の根拠で除外しているかを確かめる。")
-        else:
+        elif culprit in open_:
             p("地の文でアリバイが確定していない容疑者は、犯人（%s）だけ。" % cname)
+        elif d_rows:
+            p("地の文でアリバイが確定していない容疑者はいない。")
 
 
 if __name__ == "__main__":
